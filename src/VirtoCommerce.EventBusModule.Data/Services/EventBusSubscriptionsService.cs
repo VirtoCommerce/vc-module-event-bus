@@ -3,6 +3,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using VirtoCommerce.EventBusModule.Core.Models;
 using VirtoCommerce.EventBusModule.Core.Services;
+using VirtoCommerce.Platform.Core.Common;
 
 namespace VirtoCommerce.EventBusModule.Data.Services
 {
@@ -34,11 +35,9 @@ namespace VirtoCommerce.EventBusModule.Data.Services
             var criteria = new SubscriptionSearchCriteria()
             {
                 EventIds = new[] { eventId },
-                Skip = 0,
-                Take = int.MaxValue,
             };
 
-            var resultFromDatabase = (await _subscriptionSearchService.SearchAsync(criteria)).Results;
+            var resultFromDatabase = await _subscriptionSearchService.SearchAllAsync(criteria);
 
             return resultFromAppSettings.Union(resultFromDatabase.Where(x => !resultFromAppSettings.Any(y => y.Name == x.Name))).ToList();
         }
@@ -50,11 +49,9 @@ namespace VirtoCommerce.EventBusModule.Data.Services
             var criteria = new SubscriptionSearchCriteria()
             {
                 ConnectionName = connectionName,
-                Skip = 0,
-                Take = int.MaxValue,
             };
 
-            var resultFromDatabase = (await _subscriptionSearchService.SearchAsync(criteria)).Results;
+            var resultFromDatabase = await _subscriptionSearchService.SearchAllAsync(criteria);
 
             return resultFromAppSettings.Union(resultFromDatabase).ToList();
         }
